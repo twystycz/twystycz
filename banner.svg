@@ -1,0 +1,182 @@
+<svg width="800" height="270" viewBox="0 0 800 270" xmlns="http://www.w3.org/2000/svg" xml:space="preserve">
+  <defs>
+    <clipPath id="bgClip">
+      <rect width="800" height="270" />
+    </clipPath>
+
+    <!-- Top & bottom vertical fade so scrolling boot text doesn't hard-clip -->
+    <linearGradient id="edgeFade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117" stop-opacity="1" />
+      <stop offset="14%" stop-color="#0d1117" stop-opacity="0" />
+      <stop offset="86%" stop-color="#0d1117" stop-opacity="0" />
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="1" />
+    </linearGradient>
+
+    <!-- Subtle glow on the foreground cat -->
+    <filter id="catGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="2.2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .braille {
+      font-family: 'Segoe UI Symbol', 'DejaVu Sans Mono', 'Fira Code', 'Courier New', monospace;
+      font-size: 7px;
+      white-space: pre;
+    }
+    .cat-shadow { fill: #1c2430; }
+    .cat-front  { fill: #e6edf3; }
+
+    .boot {
+      font-family: 'Cascadia Code', 'Fira Code', 'Consolas', 'Courier New', monospace;
+      font-size: 11.5px;
+      white-space: pre;
+    }
+    .b-w   { fill: #e6edf3; }
+    .b-g   { fill: #9ca3af; }
+    .b-ok  { fill: #7ee787; }
+    .b-bl  { fill: #38bdf8; }
+    .b-or  { fill: #ffa657; }
+    .b-dim { fill: #6e7681; }
+
+    .boot-layer {
+      opacity: 0.78;
+      animation: bootScroll 16s linear infinite;
+    }
+    .cat-bob { animation: bob 4s ease-in-out infinite; }
+    .cat-shadow-bob { animation: bobShadow 4s ease-in-out infinite; }
+
+    @keyframes bootScroll {
+      0%   { transform: translateY(270px); }
+      72%  { transform: translateY(-230px); }
+      95%  { transform: translateY(-230px); opacity: 0.78; }
+      100% { transform: translateY(-230px); opacity: 0; }
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes bobShadow {
+      0%, 100% { transform: translateY(0px); opacity: 0.85; }
+      50% { transform: translateY(-2px); opacity: 0.55; }
+    }
+  </style>
+
+  <!-- Base GitHub Dark Canvas -->
+  <rect width="800" height="270" fill="#0d1117" />
+
+  <!-- BACKGROUND: Scrolling Windows Boot Sequence -->
+  <g clip-path="url(#bgClip)">
+    <g class="boot boot-layer">
+      <text x="20" y="16"><tspan class="b-bl">Windows Boot Manager</tspan> <tspan class="b-dim">[EFI\Microsoft\Boot\bootmgfw.efi]</tspan></text>
+      <text x="20" y="32"><tspan class="b-dim">[    0.041200]</tspan> <tspan class="b-g">Loading \Windows\System32\winload.efi ...</tspan></text>
+      <text x="20" y="48"><tspan class="b-dim">[    0.128410]</tspan> <tspan class="b-g">Loading \Windows\System32\ntoskrnl.exe (Build 26100.2894)</tspan></text>
+      <text x="20" y="64"><tspan class="b-dim">[    0.219044]</tspan> <tspan class="b-g">Loading \Windows\System32\hal.dll ...</tspan></text>
+      <text x="20" y="80"><tspan class="b-dim">[    0.342811]</tspan> <tspan class="b-g">HAL: Intel(R) Core(TM) i7-13700K (16C / 24T)</tspan></text>
+      <text x="20" y="96"><tspan class="b-dim">[    0.490120]</tspan> <tspan class="b-g">Memory: 32768 MB DDR5 physical RAM initialized</tspan></text>
+      <text x="20" y="112"><tspan class="b-dim">[    0.618400]</tspan> <tspan class="b-g">PCIe: AMD Radeon RX 7900 XTX (24 GB GDDR6) detected</tspan></text>
+      <text x="20" y="128"><tspan class="b-dim">[    0.784112]</tspan> <tspan class="b-g">NTFS: Mounted volume C:\ (915 GB, healthy)</tspan></text>
+
+      <text x="20" y="150"><tspan class="b-w">[  </tspan><tspan class="b-ok">OK</tspan><tspan class="b-w">  ] Loaded driver: stornvme.sys</tspan></text>
+      <text x="20" y="166"><tspan class="b-w">[  </tspan><tspan class="b-ok">OK</tspan><tspan class="b-w">  ] Loaded driver: amdkmdag.sys (RX 7900 XTX)</tspan></text>
+      <text x="20" y="182"><tspan class="b-w">[  </tspan><tspan class="b-ok">OK</tspan><tspan class="b-w">  ] Started Session Manager Subsystem (smss.exe)</tspan></text>
+      <text x="20" y="198"><tspan class="b-w">[  </tspan><tspan class="b-ok">OK</tspan><tspan class="b-w">  ] Started Windows Initialization (wininit.exe)</tspan></text>
+      <text x="20" y="214"><tspan class="b-w">[  </tspan><tspan class="b-ok">OK</tspan><tspan class="b-w">  ] Started Service Control Manager (services.exe)</tspan></text>
+      <text x="20" y="230"><tspan class="b-w">[ </tspan><tspan class="b-or">WARN</tspan><tspan class="b-w"> ] ThermalZone: i7-13700K boosting @ 5.4GHz</tspan></text>
+      <text x="20" y="246"><tspan class="b-w">[  </tspan><tspan class="b-ok">OK</tspan><tspan class="b-w">  ] Started Local Security Authority (lsass.exe)</tspan></text>
+      <text x="20" y="262"><tspan class="b-w">[  </tspan><tspan class="b-ok">OK</tspan><tspan class="b-w">  ] Started Desktop Window Manager (dwm.exe)</tspan></text>
+      <text x="20" y="278"><tspan class="b-w">[  </tspan><tspan class="b-ok">OK</tspan><tspan class="b-w">  ] Started Windows Event Log (wevtsvc)</tspan></text>
+      <text x="20" y="294"><tspan class="b-w">[  </tspan><tspan class="b-ok">OK</tspan><tspan class="b-w">  ] Started Network List Service (netprofm)</tspan></text>
+      <text x="20" y="310"><tspan class="b-w">[  </tspan><tspan class="b-ok">OK</tspan><tspan class="b-w">  ] Started OpenSSH Authentication Agent</tspan></text>
+      <text x="20" y="326"><tspan class="b-w">[  </tspan><tspan class="b-ok">OK</tspan><tspan class="b-w">  ] Reached target User Session.</tspan></text>
+
+      <!-- Windows Shell Prompt -->
+      <text x="20" y="354"><tspan class="b-bl">Microsoft Windows</tspan> <tspan class="b-g">[Version 10.0.26100.2894]</tspan></text>
+      <text x="20" y="372"><tspan class="b-g">(c) Microsoft Corporation. All rights reserved.</tspan></text>
+      <text x="20" y="394"><tspan class="b-g">  CPU:      </tspan><tspan class="b-w">i7-13700K</tspan><tspan class="b-g">        GPU: </tspan><tspan class="b-w">RX 7900 XTX</tspan></text>
+      <text x="20" y="410"><tspan class="b-g">  Memory:   </tspan><tspan class="b-w">32 GB DDR5</tspan><tspan class="b-g">       Disk C: </tspan><tspan class="b-w">41.7% used</tspan></text>
+      <text x="20" y="430"><tspan class="b-ok">PS</tspan> <tspan class="b-bl">C:\Users\twysty</tspan><tspan class="b-w">&gt; █</tspan></text>
+    </g>
+
+    <!-- Top & bottom fade for boot text -->
+    <rect width="800" height="270" fill="url(#edgeFade)" />
+  </g>
+
+  <!-- Offset Drop-Shadow Layer for Braille Cat (parallax depth) -->
+  <g class="braille cat-shadow cat-shadow-bob">
+    <text x="534" y="28" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡴⡞⢺⡄⠀</text>
+    <text x="534" y="35" xml:space="preserve">⠀⠀⠀⠀⣤⣦⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡤⠴⠒⠒⠉⢁⡞⠁⠀⣇⠀</text>
+    <text x="534" y="42" xml:space="preserve">⠀⠀⠀⢸⡇⠙⢦⡈⠉⠓⠒⠲⠤⢤⣀⣀⡤⠴⠒⠒⠒⠒⠒⠒⠚⠁⠀⠀⠀⠀⣸⠋⠀⠀⠀⣿⠀</text>
+    <text x="534" y="49" xml:space="preserve">⠀⠀⠀⠈⢿⠀⠀⠙⢦⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣇⠀⠀⠀⠀⣻⠇</text>
+    <text x="534" y="56" xml:space="preserve">⠀⠀⠀⠀⠘⡇⠀⠀⠀⠱⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠃⠀⠀⠀⢠⡟⠀</text>
+    <text x="534" y="63" xml:space="preserve">⠀⠀⠀⠀⠀⢻⠀⠀⠀⠀⠘⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢼⠁⠀</text>
+    <text x="534" y="70" xml:space="preserve">⠀⠀⠀⠀⠀⠸⡁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⠏⠀⠀</text>
+    <text x="534" y="77" xml:space="preserve">⠀⠀⠀⠀⠀⠀⢳⡀⠀⠀⠀⠀⠀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⡶⠿⣶⡄⠀⠀⠀⢸⡇⠀⠀</text>
+    <text x="534" y="84" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠘⢧⡀⠀⠀⠀⣼⡟⣻⣿⣄⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⡿⠀⠀⠀⠀⡇⠀⠀</text>
+    <text x="534" y="91" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⢸⡇⠀⠀⠀⣿⣿⣿⣿⡿⠄⠀⠀⣿⣷⡀⠀⠀⠙⠿⢿⠿⠃⠀⠀⠀⠀⣿⡆⠀</text>
+    <text x="534" y="98" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⢸⣧⠀⠀⠀⠈⠝⠛⠋⠁⠀⠀⠴⠟⠿⠧⠀⠀⢀⣀⣤⣀⣀⣀⠀⠀⠀⣼⠃⠀</text>
+    <text x="534" y="105" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠘⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣏⠁⣀⠀⠀⠸⠳⣄⣰⠇⠀⠀</text>
+    <text x="534" y="112" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠘⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠳⢦⡄⠀⠀⠐⠘⢏⠀⠀⠀</text>
+    <text x="534" y="119" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠷⣄⠀⡴⠲⠚⠓⣶⠀⠀⠀⠀⠀⠀⠀⠀⣶⠏⠀⠀⠀⠀⠀⠈⢧⠀⠀</text>
+    <text x="534" y="126" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡽⠁⠀⣠⣴⠟⠁⠀⠀⠀⠀⠀⠀⠀⠉⠀⠀⠀⠀⠀⠀⠀⢸⠠⠀</text>
+    <text x="534" y="133" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠃⠀⠈⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡏⠀⠀</text>
+    <text x="534" y="140" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡎⠀⠀⠀</text>
+    <text x="534" y="147" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡇⠀⠀⠀</text>
+    <text x="534" y="154" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢩⢗⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠃⠀⠀⠀</text>
+    <text x="534" y="161" xml:space="preserve">⠀⠀⠀⠀⣀⡤⠴⠒⠓⠚⠒⠢⣾⠀⠀⠀⠀⢀⡠⠖⠚⠛⠓⠲⠤⣀⠀⠀⠀⠀⠀⠀⢹⡇⠀⠀⠀</text>
+    <text x="534" y="168" xml:space="preserve">⠀⠀⢀⡞⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⠋⠀⠀⠀⠀⠀⠀⠀⠈⠳⡄⠀⠀⠀⠀⡟⠀⠀⠀⠀</text>
+    <text x="534" y="175" xml:space="preserve">⠀⢠⢸⡅⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢽⡄⠀⠀⢸⠃⠀⠀⠀⠀</text>
+    <text x="534" y="182" xml:space="preserve">⠀⠈⢸⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡴⠛⠚⠒⠒⢤⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠏⠀⠀⠀⠀⠀</text>
+    <text x="534" y="189" xml:space="preserve">⣴⠚⠻⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠺⡇⠀⠀⠀⠀⠀⠊⢧⠀⠀⠀⠀⠀⠀⠀⢀⡞⠀⠀⠀⠀⠀⠀</text>
+    <text x="534" y="196" xml:space="preserve">⠙⣶⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠃⠀⠀⠀⠀⠀⠘⠀⠀⠀⠀⠀⠀⠀⡞⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="534" y="203" xml:space="preserve">⠀⠈⠉⠓⠒⠤⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡠⠞⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="534" y="210" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠉⠉⠉⠓⠲⢤⣄⣀⣀⣀⠀⣀⣠⠤⢶⠛⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="534" y="217" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⢹⣆⠀⠈⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="534" y="224" xml:space="preserve">⠀⠀⠀⣰⠞⠉⠉⠙⠢⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⢹⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="534" y="231" xml:space="preserve">⠀⠀⠸⢿⠀⠀⠀⠀⠀⠈⠳⣀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡼⠉⠀⠀⡼⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="534" y="238" xml:space="preserve">⠀⠀⠀⠈⠧⡀⠀⠀⠀⠀⠀⠈⠙⠲⠤⠤⠤⠴⠒⠋⠁⠀⠀⢀⠼⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="534" y="245" xml:space="preserve">⠀⠀⠀⠀⠀⠈⠲⢄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠤⠚⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="534" y="252" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠉⠒⠲⠤⠤⠶⠤⠤⠤⠒⠚⠉⢀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+  </g>
+
+  <!-- Foreground Braille ASCII Cat with Soft Glow -->
+  <g class="braille cat-front cat-bob" filter="url(#catGlow)">
+    <text x="530" y="24" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡴⡞⢺⡄⠀</text>
+    <text x="530" y="31" xml:space="preserve">⠀⠀⠀⠀⣤⣦⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡤⠴⠒⠒⠉⢁⡞⠁⠀⣇⠀</text>
+    <text x="530" y="38" xml:space="preserve">⠀⠀⠀⢸⡇⠙⢦⡈⠉⠓⠒⠲⠤⢤⣀⣀⡤⠴⠒⠒⠒⠒⠒⠒⠚⠁⠀⠀⠀⠀⣸⠋⠀⠀⠀⣿⠀</text>
+    <text x="530" y="45" xml:space="preserve">⠀⠀⠀⠈⢿⠀⠀⠙⢦⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣇⠀⠀⠀⠀⣻⠇</text>
+    <text x="530" y="52" xml:space="preserve">⠀⠀⠀⠀⠘⡇⠀⠀⠀⠱⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠃⠀⠀⠀⢠⡟⠀</text>
+    <text x="530" y="59" xml:space="preserve">⠀⠀⠀⠀⠀⢻⠀⠀⠀⠀⠘⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢼⠁⠀</text>
+    <text x="530" y="66" xml:space="preserve">⠀⠀⠀⠀⠀⠸⡁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⠏⠀⠀</text>
+    <text x="530" y="73" xml:space="preserve">⠀⠀⠀⠀⠀⠀⢳⡀⠀⠀⠀⠀⠀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⡶⠿⣶⡄⠀⠀⠀⢸⡇⠀⠀</text>
+    <text x="530" y="80" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠘⢧⡀⠀⠀⠀⣼⡟⣻⣿⣄⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⡿⠀⠀⠀⠀⡇⠀⠀</text>
+    <text x="530" y="87" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⢸⡇⠀⠀⠀⣿⣿⣿⣿⡿⠄⠀⠀⣿⣷⡀⠀⠀⠙⠿⢿⠿⠃⠀⠀⠀⠀⣿⡆⠀</text>
+    <text x="530" y="94" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⢸⣧⠀⠀⠀⠈⠝⠛⠋⠁⠀⠀⠴⠟⠿⠧⠀⠀⢀⣀⣤⣀⣀⣀⠀⠀⠀⣼⠃⠀</text>
+    <text x="530" y="101" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠘⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣏⠁⣀⠀⠀⠸⠳⣄⣰⠇⠀⠀</text>
+    <text x="530" y="108" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠘⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠳⢦⡄⠀⠀⠐⠘⢏⠀⠀⠀</text>
+    <text x="530" y="115" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠷⣄⠀⡴⠲⠚⠓⣶⠀⠀⠀⠀⠀⠀⠀⠀⣶⠏⠀⠀⠀⠀⠀⠈⢧⠀⠀</text>
+    <text x="530" y="122" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡽⠁⠀⣠⣴⠟⠁⠀⠀⠀⠀⠀⠀⠀⠉⠀⠀⠀⠀⠀⠀⠀⢸⠠⠀</text>
+    <text x="530" y="129" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠃⠀⠈⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡏⠀⠀</text>
+    <text x="530" y="136" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡎⠀⠀⠀</text>
+    <text x="530" y="143" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡇⠀⠀⠀</text>
+    <text x="530" y="150" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢩⢗⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠃⠀⠀⠀</text>
+    <text x="530" y="157" xml:space="preserve">⠀⠀⠀⠀⣀⡤⠴⠒⠓⠚⠒⠢⣾⠀⠀⠀⠀⢀⡠⠖⠚⠛⠓⠲⠤⣀⠀⠀⠀⠀⠀⠀⢹⡇⠀⠀⠀</text>
+    <text x="530" y="164" xml:space="preserve">⠀⠀⢀⡞⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⠋⠀⠀⠀⠀⠀⠀⠀⠈⠳⡄⠀⠀⠀⠀⡟⠀⠀⠀⠀</text>
+    <text x="530" y="171" xml:space="preserve">⠀⢠⢸⡅⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢽⡄⠀⠀⢸⠃⠀⠀⠀⠀</text>
+    <text x="530" y="178" xml:space="preserve">⠀⠈⢸⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡴⠛⠚⠒⠒⢤⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠏⠀⠀⠀⠀⠀</text>
+    <text x="530" y="185" xml:space="preserve">⣴⠚⠻⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠺⡇⠀⠀⠀⠀⠀⠊⢧⠀⠀⠀⠀⠀⠀⠀⢀⡞⠀⠀⠀⠀⠀⠀</text>
+    <text x="530" y="192" xml:space="preserve">⠙⣶⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠃⠀⠀⠀⠀⠀⠘⠀⠀⠀⠀⠀⠀⠀⡞⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="530" y="199" xml:space="preserve">⠀⠈⠉⠓⠒⠤⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡠⠞⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="530" y="206" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠉⠉⠉⠓⠲⢤⣄⣀⣀⣀⠀⣀⣠⠤⢶⠛⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="530" y="213" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⢹⣆⠀⠈⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="530" y="220" xml:space="preserve">⠀⠀⠀⣰⠞⠉⠉⠙⠢⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⢹⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="530" y="227" xml:space="preserve">⠀⠀⠸⢿⠀⠀⠀⠀⠀⠈⠳⣀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡼⠉⠀⠀⡼⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="530" y="234" xml:space="preserve">⠀⠀⠀⠈⠧⡀⠀⠀⠀⠀⠀⠈⠙⠲⠤⠤⠤⠴⠒⠋⠁⠀⠀⢀⠼⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="530" y="241" xml:space="preserve">⠀⠀⠀⠀⠀⠈⠲⢄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠤⠚⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="530" y="248" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠉⠒⠲⠤⠤⠶⠤⠤⠤⠒⠚⠉⢀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+  </g>
+</svg>
